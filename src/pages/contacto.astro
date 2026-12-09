@@ -25,7 +25,7 @@ const lines = [
       <p class="crumbs"><a href="/">Inicio</a><span>/</span><b>Contacto</b></p>
       <h1 class="display" data-split data-split-now>Hablemos de tu vehículo</h1>
       <p class="sub reveal">Envíanos fotos por WhatsApp y te orientamos con el trabajo, el tiempo y la cotización.</p>
-      <a class="btn btn-white wa reveal" href={wa} target="_blank" rel="noopener noreferrer">Abrir WhatsApp <i class="arr" aria-hidden="true"></i></a>
+      <a class="btn btn-primary wa reveal" href={wa} target="_blank" rel="noopener noreferrer">Abrir WhatsApp <i class="arr" aria-hidden="true"></i></a>
       <dl class="lines">
         {lines.map(([k, v, href]) => (
           <div class="reveal">
@@ -57,14 +57,14 @@ const lines = [
 
 <style>
   .split { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100svh - var(--header-h) - 40px); }
-  .left { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; padding: clamp(40px, 6vw, 88px) var(--pad); background: var(--red); color: var(--white); }
-  .left .crumbs, .left .crumbs b, .left .crumbs a:hover { color: rgba(255, 255, 255, 0.85); }
-  .left .crumbs b { font-weight: 700; color: var(--white); }
+  .left { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; padding: clamp(40px, 6vw, 88px) var(--pad); background: var(--white); color: var(--black); }
+  .left .crumbs { color: rgba(10, 10, 11, 0.6); }
+  .left .crumbs b { font-weight: 700; color: var(--red); }
   h1 { font-size: clamp(52px, 7.4vw, 108px); line-height: 0.9; }
   .sub { max-width: 440px; font-size: 20px; line-height: 1.5; }
-  .lines { width: 100%; margin: 12px 0 0; border-top: 2px solid rgba(10, 10, 11, 0.9); }
-  .lines div { display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-bottom: 1px solid rgba(10, 10, 11, 0.35); }
-  .lines dt { font-family: var(--font-title); font-weight: 700; font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--black); }
+  .lines { width: 100%; margin: 12px 0 0; border-top: 2px solid var(--black); }
+  .lines div { display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-bottom: 1px solid rgba(10, 10, 11, 0.18); }
+  .lines dt { font-family: var(--font-title); font-weight: 700; font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); }
   .lines dd { margin: 0; text-align: right; font-weight: 600; }
   .lines a { text-decoration: underline; text-underline-offset: 4px; }
   .right { display: flex; flex-direction: column; justify-content: center; padding: clamp(40px, 6vw, 88px) var(--pad); background: var(--black); }

@@ -28,6 +28,9 @@
 </script>
 
 <section bind:this={root} class="hero" aria-label="Advanced Cars" onpointerenter={() => (paused = true)} onpointerleave={() => (paused = false)}>
+  <div class="bg" aria-hidden="true">
+    {#each slides as s, i}<img src={s.img} alt="" class:on={i === idx} decoding="async" />{/each}
+  </div>
   <div class="copy">
     <p class="chip"><i></i>+20 años de experiencia · Boleita, Caracas</p>
     <h1 class="display title">
@@ -78,7 +81,11 @@
 </section>
 
 <style>
-  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: clamp(32px, 4vw, 48px); align-items: center; padding: 40px var(--pad) 80px; }
+  .hero { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: clamp(32px, 4vw, 48px); align-items: center; padding: 40px var(--pad) 80px; }
+  .bg { position: absolute; inset: 0; z-index: -1; background: var(--black); }
+  .bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; filter: grayscale(0.4) brightness(0.55); transform: scale(1.06); transition: opacity 1.2s ease; }
+  .bg img.on { opacity: 1; }
+  .bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 10, 11, 0.96) 0%, rgba(10, 10, 11, 0.82) 45%, rgba(10, 10, 11, 0.45) 100%), linear-gradient(0deg, var(--black) 0%, transparent 25%); }
   .copy { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
   .chip { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border: 1.5px solid var(--red); border-radius: 100px; font-weight: 600; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; animation: rise 0.8s var(--ease) both; }
   .chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
