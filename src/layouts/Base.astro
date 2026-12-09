@@ -1,0 +1,83 @@
+---
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import TopBar from '../components/TopBar.astro';
+import Header from '../components/Header.svelte';
+import Footer from '../components/Footer.astro';
+import { nav, waLink, site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/img/hero/hero-14507267.jpg', Astro.site);
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'AutomotiveBusiness',
+  name: `${site.name} · ${site.legal}`,
+  telephone: '+58 000 0000000',
+  url: Astro.site?.toString(),
+  image: ogImage.toString(),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Dirección por confirmar',
+    addressLocality: 'Caracas',
+    addressCountry: 'VE',
+  },
+  sameAs: [site.instagramUrl],
+};
+
+// Transición de página: sale hacia arriba y la nueva entra desde abajo.
+const pageAnim = {
+  old: { name: 'hkOut', duration: '0.35s', easing: 'ease-in', fillMode: 'forwards' },
+  new: { name: 'hkIn', duration: '0.6s', easing: 'cubic-bezier(.22,1,.36,1)', delay: '0.12s', fillMode: 'backwards' },
+};
+const anim = { forwards: pageAnim, backwards: pageAnim };
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_VE" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    <noscript><style>.reveal { opacity: 1 !important; transform: none !important; } [data-split] { visibility: visible !important; }</style></noscript>
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip" href="#main">Saltar al contenido</a>
+    <div id="progress" transition:persist aria-hidden="true"></div>
+    <TopBar />
+    <Header client:load transition:persist links={nav} wa={waLink()} />
+    <main id="main" transition:animate={anim}><slot /></main>
+    <Footer />
+    <script>
+      import { initPage, cleanupPage, scrollTop } from '../scripts/motion';
+
+      let ready = false;
+      // Si algo falla, nunca dejar el contenido oculto.
+      setTimeout(() => !ready && document.documentElement.classList.add('reveal-fallback'), 4000);
+
+      document.addEventListener('astro:before-swap', cleanupPage);
+      document.addEventListener('astro:after-swap', scrollTop);
+      document.addEventListener('astro:page-load', () => {
+        ready = true;
+        initPage();
+      });
+    </script>
+  </body>
+</html>

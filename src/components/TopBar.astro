@@ -1,0 +1,28 @@
+---
+import { site } from '../data/site';
+---
+
+<div class="topbar">
+  <div class="inner">
+    <span class="addr"><img src="/icons/pin-dark.svg" alt="" width="16" height="16" />{site.addressShort}</span>
+    <span class="mid">DETAL Y MAYOR · ACCESORIOS · AUDIO · PROTECCIÓN</span>
+    <span class="right">
+      <a href={site.phoneHref}><img src="/icons/phone-dark.svg" alt="" width="16" height="16" />{site.phone}</a>
+      <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer"><img src="/icons/ig-dark.svg" alt="" width="16" height="16" />{site.instagram}</a>
+    </span>
+  </div>
+</div>
+
+<style>
+  .topbar { background: var(--yellow); color: var(--black); font-weight: 600; font-size: 14px; }
+  .inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 40px; padding-inline: var(--pad); }
+  .addr, .right, .right a { display: inline-flex; align-items: center; gap: 8px; }
+  .right { gap: 20px; }
+  .right a { gap: 6px; }
+  .mid { font-family: var(--font-title); font-weight: 700; font-size: 15px; letter-spacing: 0.08em; }
+  @media (max-width: 1100px) { .mid { display: none; } }
+  @media (max-width: 760px) {
+    .addr { display: none; }
+    .inner { justify-content: center; padding-block: 6px; }
+  }
+</style>

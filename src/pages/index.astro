@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.svelte';
+import { waLink } from '../data/site';
+
+const wa = waLink();
+
+const slides = [
+  { img: '/img/hero/hero-14507267.jpg', tag: 'Accesorios', kicker: 'Parachoques · Winch · Iluminación', lines: ['Equipa para', 'lo que viene.'], sub: 'Protecciones y accesorios para llevar tu vehículo más lejos. Asesoría directa, al detal y al mayor.' },
+  { img: '/img/hero/hero-4616443.jpg', tag: 'Estilo', kicker: 'Iluminación · Barras LED · Detalles', lines: ['Que te vean', 'llegar.'], sub: 'Iluminación y accesorios para que tu vehículo se vea y rinda como lo que es.' },
+  { img: '/img/hero/hero-18687948.jpg', tag: 'Suspensión', kicker: 'Amortiguadores · Resortes · Dirección', lines: ['Más recorrido,', 'más control.'], sub: 'Suspensión y dirección para que tu vehículo responda igual en el asfalto y en el barro.' },
+  { img: '/img/hero/hero-34511847.jpg', tag: 'Cauchos y rines', kicker: 'Cauchos · Rines · Montaje y balanceo', lines: ['Agarre donde', 'lo necesitas.'], sub: 'Cauchos y rines con montaje y balanceo incluidos en nuestro taller.' },
+  { img: '/img/hero/hero-15047475.jpg', tag: 'Protección', kicker: 'Ceramic Coating · PPF', lines: ['Que nada', 'deje huella.'], sub: 'Protege la pintura con PPF y Ceramic Coating: más brillo, menos rayones y limpieza más fácil.' },
+  { img: '/img/hero/hero-30293091.jpg', tag: 'Taller', kicker: 'Instalación en taller propio', lines: ['Del taller', 'a la ruta.'], sub: 'Compras, instalamos y revisamos contigo el resultado. Tu vehículo sale listo para rodar.' },
+];
+
+const marquee = ['ACCESORIOS', 'AUDIO', 'SUSPENSIÓN', 'CAUCHOS Y RINES', 'CERAMIC COATING', 'PPF', 'TALLER'];
+
+const services = [
+  ['Accesorios', 'Parachoques, winch, protecciones y accesorios de recuperación para tu vehículo.', '/img/catalogo/parachoques-arb.jpg'],
+  ['Audio', 'Parlantes, subwoofers y amplificadores con instalación a medida.', '/img/catalogo/subwoofer-amplificador.jpg'],
+  ['Suspensión', 'Amortiguadores, resortes y dirección para más control y confort.', '/img/catalogo/suspension-ome.jpg'],
+  ['Cauchos y rines', 'Cauchos y rines para tu vehículo, con montaje y balanceo.', '/img/catalogo/cauchos-todoterreno.jpg'],
+  ['Ceramic Coating', 'Brillo profundo y pintura más fácil de limpiar, aplicado por especialistas.', '/img/catalogo/ceramic-coating.jpg'],
+  ['Rines deportivos', 'Rines de aleación en varias medidas y acabados.', '/img/catalogo/rines-offroad.jpg'],
+];
+---
+
+<Base
+  title="Advanced Cars 33 | Accesorios, audio, cauchos y protección automotriz"
+  description="Accesorios, suspensión, audio, cauchos y rines, Ceramic Coating y protección de pintura. Cotiza tu proyecto por WhatsApp."
+>
+  <Hero client:load slides={slides} wa={wa} />
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      {Array.from({ length: 2 }).map(() => (
+        <ul>{marquee.map((m) => (<li>{m}<span>//</span></li>))}</ul>
+      ))}
+    </div>
+  </div>
+
+  <!-- SERVICIOS -->
+  <section id="servicios" class="section bg-cream">
+    <header class="head">
+      <div>
+        <p class="eyebrow reveal">01 · Servicios</p>
+        <h2 class="display h-lg" data-split>Todo para tu vehículo</h2>
+      </div>
+      <p class="side reveal">Personalización y cuidado automotriz con atención personalizada y todo en un solo lugar.</p>
+    </header>
+    <ul class="svc">
+      {services.map(([t, d, img], i) => (
+        <li class="reveal">
+          <a class="card" data-tilt="6" href={waLink(`Hola Advanced Cars 33, quiero cotizar: ${t}.`)} target="_blank" rel="noopener noreferrer">
+            <img src={img as string} alt="" loading="lazy" />
+            <span class="glare" aria-hidden="true"></span>
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <div class="txt">
+              <h3>{t}</h3>
+              <p>{d}</p>
+              <span class="go">Cotizar <i class="arr" aria-hidden="true"></i></span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- BANNER -->
+  <section class="banner">
+    <img data-parallax="0.12" src="/img/hero/hero-34511847.jpg" alt="" loading="lazy" />
+    <div class="in">
+      <h2 class="display h-banner" data-split>¿Listo para tu proyecto?</h2>
+      <p class="reveal">Escríbenos por WhatsApp o revisa el catálogo.</p>
+      <div class="row reveal">
+        <a class="btn btn-dark" href={wa} target="_blank" rel="noopener noreferrer">Escribir por WhatsApp <i class="arr" aria-hidden="true"></i></a>
+        <a class="btn btn-dark" href="/catalogo">Ver catálogo <i class="arr" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* marquee */
+  .marquee { background: var(--yellow); color: var(--black); overflow: hidden; height: 72px; display: flex; align-items: center; contain: layout paint; }
+  .track { display: flex; width: max-content; will-change: transform; animation: slide 30s linear infinite; }
+  .track ul { display: flex; gap: 40px; padding-right: 40px; font-family: var(--font-title); font-weight: 800; font-size: 30px; letter-spacing: 0.06em; white-space: nowrap; }
+  .track li { display: flex; gap: 40px; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  .marquee:hover .track { animation-play-state: paused; }
+
+  /* cabeceras */
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: clamp(32px, 5vw, 60px); }
+  .head > div { display: flex; flex-direction: column; gap: 24px; max-width: 900px; }
+  .side { max-width: 440px; font-size: 19px; line-height: 1.5; }
+  @media (max-width: 860px) { .head { flex-direction: column; align-items: flex-start; gap: 16px; } }
+
+  /* servicios: tarjetas con foto */
+  .svc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; min-height: 380px; padding: 32px; border-radius: var(--radius); overflow: hidden; color: var(--white); background: var(--black); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset; }
+  .card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.5; transform: scale(1.04); transition: opacity 0.7s var(--ease), transform 1s var(--ease); }
+  .card::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(10, 10, 10, 0.95) 5%, rgba(10, 10, 10, 0.2) 70%); }
+  .card:hover > img { opacity: 0.78; transform: scale(1.1); }
+  .glare { position: absolute; inset: 0; z-index: 2; background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgba(255, 90, 31, 0.28), transparent 55%); opacity: 0; transition: opacity 0.4s; pointer-events: none; }
+  .card:hover .glare { opacity: 1; }
+  .card .num { position: absolute; z-index: 3; top: 20px; right: 24px; font-family: var(--font-title); font-weight: 800; font-size: 64px; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--yellow); }
+  .txt { position: relative; z-index: 3; display: flex; flex-direction: column; gap: 12px; }
+  .txt h3 { font-family: var(--font-title); font-weight: 800; font-size: 38px; line-height: 1; text-transform: uppercase; }
+  .txt p { color: var(--cream-dark); font-size: 16px; max-width: 34ch; }
+  .go { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-title); font-weight: 700; font-size: 20px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--yellow); }
+  .go .arr { width: 20px; height: 20px; background: currentColor; -webkit-mask: url(/icons/arrow-dark.svg) center / contain no-repeat; mask: url(/icons/arrow-dark.svg) center / contain no-repeat; transition: transform 0.4s var(--ease); }
+  .card:hover .go .arr { transform: translateX(8px); }
+  @media (max-width: 960px) { .svc { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .svc { grid-template-columns: 1fr; } }
+
+  /* banner */
+  .banner { position: relative; display: grid; place-items: center; min-height: 420px; padding: 72px var(--pad); text-align: center; background: var(--yellow); color: var(--black); overflow: hidden; }
+  .banner > img { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; object-fit: cover; }
+  .banner::before { content: ''; position: absolute; inset: 0; z-index: 1; background: rgba(255, 90, 31, 0.85); }
+  .banner .in { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 24px; align-items: center; }
+  .banner .row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+  .h-banner { font-size: clamp(44px, 7vw, 88px); line-height: 0.95; }
+  .banner p { font-size: clamp(18px, 2vw, 22px); }
+</style>

@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Catalog from '../components/Catalog.svelte';
+import { products, categories } from '../data/products';
+import { site, waLink } from '../data/site';
+---
+
+<Base
+  title="Catálogo | Advanced Cars 33"
+  description="Catálogo de accesorios, suspensión, audio, cauchos y rines, Ceramic Coating y protección de pintura. Cotiza por WhatsApp."
+>
+  <PageHero
+    image="/img/hero/hero-18687948.jpg"
+    position="60% 50%"
+    crumb="Catálogo"
+    kicker="Elige, filtra y cotiza por WhatsApp"
+    title="Catálogo"
+    sub="Accesorios, suspensión, audio, cauchos y rines, Ceramic Coating y protección de pintura. Cada producto abre un mensaje listo para tu asesor."
+  >
+    <div class="mayor">
+      <h2 class="display">Detal y mayor</h2>
+      <p>¿Eres taller o revendedor? Pide la lista de precios al mayor.</p>
+      <a class="btn btn-dark" href={waLink('Hola Advanced Cars 33, quiero la lista de precios al mayor.')} target="_blank" rel="noopener noreferrer">Pedir lista <i class="arr" aria-hidden="true"></i></a>
+    </div>
+  </PageHero>
+
+  <Catalog client:load products={products} categories={categories} whatsapp={site.whatsappNumber} />
+
+  <section class="cta">
+    <div>
+      <h2 class="display" data-split>¿No encuentras lo que buscas?</h2>
+      <p class="reveal">Escríbenos y te ayudamos con tu proyecto.</p>
+    </div>
+    <a class="btn btn-dark reveal" href={waLink()} target="_blank" rel="noopener noreferrer">Escribir por WhatsApp <i class="arr" aria-hidden="true"></i></a>
+  </section>
+</Base>
+
+<style>
+  .mayor { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; padding: 28px 32px; background: var(--yellow); color: var(--black); border-radius: var(--radius); }
+  .mayor h2 { font-size: 34px; line-height: 1; }
+  .mayor p { font-size: 17px; line-height: 1.45; }
+  .cta { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; padding: clamp(40px, 5vw, 64px) var(--pad); background: var(--yellow); color: var(--black); }
+  .cta h2 { font-size: clamp(36px, 5vw, 56px); line-height: 1; margin-bottom: 6px; }
+  .cta p { font-size: 20px; }
+</style>

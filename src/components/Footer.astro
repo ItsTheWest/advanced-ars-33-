@@ -1,0 +1,79 @@
+---
+import { site, waLink } from '../data/site';
+---
+
+<footer class="footer">
+  <div class="cols">
+    <div class="brand">
+      <a class="logo" href="/" aria-label="Advanced Cars 33">
+        <img src="/img/logo.svg" alt="" width="72" height="72" />
+        <span><strong>ADVANCED CARS 33</strong><small>AUTO STUDIO</small></span>
+      </a>
+      <p>
+        Personalización y cuidado automotriz: accesorios, audio, cauchos y rines,
+        Ceramic Coating y protección de pintura. Asesoría directa, al detal y al mayor.
+      </p>
+      <div class="social">
+        <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/icons/ig-white.svg" alt="" width="22" height="22" /></a>
+        <a href={waLink()} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img src="/icons/wa-white.svg" alt="" width="22" height="22" /></a>
+        <a href={site.phoneHref} aria-label="Llamar"><img src="/icons/phone-white.svg" alt="" width="22" height="22" /></a>
+      </div>
+    </div>
+    <div>
+      <h4>Servicios</h4>
+      <ul>
+        <li><a href="/#servicios">Accesorios</a></li>
+        <li><a href="/#servicios">Audio y car audio</a></li>
+        <li><a href="/#servicios">Taller y montaje</a></li>
+        <li><a href="/#servicios">Cauchos y rines</a></li>
+        <li><a href="/#servicios">Ceramic Coating</a></li>
+        <li><a href="/#servicios">Protección de pintura</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Navegación</h4>
+      <ul>
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/catalogo">Catálogo</a></li>
+                        <li><a href="/contacto">Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href={site.phoneHref}>{site.phone}</a></li>
+        <li><a href={waLink()} target="_blank" rel="noopener noreferrer">WhatsApp {site.whatsapp}</a></li>
+        <li><a href={site.instagramUrl} target="_blank" rel="noopener noreferrer">{site.instagram}</a></li>
+        <li>{site.addressLong}</li>
+      </ul>
+    </div>
+  </div>
+  <hr />
+  <div class="copy">
+    <p>© {new Date().getFullYear()} Advanced Cars 33. Todos los derechos reservados.</p>
+    <p>Venezuela</p>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--black); padding: clamp(48px, 6vw, 80px) var(--pad) 32px; border-top: 1px solid var(--line); }
+  .cols { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.3fr; gap: 48px; }
+  .logo { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+  .logo img { width: 72px; height: 72px; object-fit: contain; }
+  .logo span { display: flex; flex-direction: column; line-height: 1.05; }
+  .logo strong { font-family: var(--font-title); font-weight: 800; font-size: 32px; letter-spacing: 0.04em; }
+  .logo small { font-weight: 600; font-size: 12px; letter-spacing: 0.24em; color: var(--yellow); }
+  .brand p { color: var(--gray); max-width: 380px; }
+  .social { display: flex; gap: 12px; margin-top: 20px; }
+  .social a { display: grid; place-items: center; width: 48px; height: 48px; background: var(--surface); border-radius: var(--radius); transition: background 0.2s; }
+  .social a:hover { background: var(--yellow); }
+  .social a:hover img { filter: invert(1); }
+  h4 { font-family: var(--font-title); font-weight: 800; font-size: 22px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--yellow); margin-bottom: 14px; }
+  ul { display: grid; gap: 12px; }
+  li { color: var(--white); }
+  li a:hover { color: var(--yellow); }
+  hr { border: 0; height: 1px; background: var(--line); margin: 48px 0 24px; }
+  .copy { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--gray); }
+  @media (max-width: 1000px) { .cols { grid-template-columns: 1fr 1fr; } .brand { grid-column: 1 / -1; } }
+  @media (max-width: 560px) { .cols { grid-template-columns: 1fr; gap: 36px; } }
+</style>
