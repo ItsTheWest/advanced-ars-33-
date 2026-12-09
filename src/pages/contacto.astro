@@ -1,122 +1,83 @@
 ---
 import Base from '../layouts/Base.astro';
 import ContactForm from '../components/ContactForm.svelte';
-import PageHero from '../components/PageHero.astro';
 import { site, waLink } from '../data/site';
 
-const services = ['Accesorios', 'Audio', 'Suspensión', 'Cauchos y rines', 'Ceramic Coating', 'Protección de pintura', 'Detal y mayor'];
+const wa = waLink();
 const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapsQuery)}`;
 const embed = `https://www.google.com/maps?q=${encodeURIComponent(site.mapsQuery)}&output=embed`;
+const services = ['Latonería', 'Pintura', 'PPF', 'Mecánica ligera'];
 
-const info = [
-  ['wa-dark', 'WhatsApp', site.whatsapp, 'Respuesta rápida y personalizada', waLink()],
-  ['phone-icon-dark', 'Teléfono', site.phone, 'Atención directa', site.phoneHref],
-  ['ig-icon-dark', 'Instagram', site.instagram, 'Síguenos para ver proyectos', site.instagramUrl],
-  ['pin-dark', 'Dirección', 'Caracas, Venezuela', 'Dirección exacta por confirmar', maps],
-  ['clock-dark', 'Horarios', 'Por confirmar', 'Escríbenos para coordinar tu visita', null],
-];
-
-const advisors = [
-  ['A', 'Asesor 1', 'Te guía con tu proyecto', 'Lleva tu vehículo al siguiente nivel.'],
-  ['B', 'Asesor 2', 'Cotiza rápido', 'Crea tu proyecto con estilo.'],
+const lines = [
+  ['Dirección', site.addressLong, maps],
+  ['WhatsApp', 'walink.co/6dc6ee', site.whatsappUrl],
+  ['Instagram', site.instagram, site.instagramUrl],
+  ['RIF', site.rif, null],
 ];
 ---
 
 <Base
-  title="Contacto | Advanced Cars 33"
-  description="Contáctanos por WhatsApp o visítanos en Caracas. Cotiza tu proyecto al detal o al mayor."
+  title="Contacto | Advanced Cars"
+  description="Escríbenos por WhatsApp o visítanos en Av. Las Palmas, Boleita, Caracas. Lunes a viernes de 8:00 a 17:00 y sábados de 8:00 a 12:00."
 >
-  <PageHero
-    image="/img/hero/hero-34511847.jpg"
-    position="50% 55%"
-    crumb="Contacto"
-    kicker="Un asesor te responde por WhatsApp"
-    title="Contáctanos"
-    sub="Cuéntanos qué quieres para tu vehículo: modelo, año y proyecto. Atendemos al detal y al mayor."
-  />
-
-  <section class="form-wrap bg-ink">
-    <div class="reveal"><ContactForm client:load whatsapp={site.whatsappNumber} services={services} /></div>
-    <ul class="info">
-      {info.map(([icon, label, main, sub, href]) => {
-        const Tag = href ? 'a' : 'div';
-        return (
-          <li class="reveal">
-            <Tag class="card" href={href ?? undefined} target={href && href.startsWith('http') ? '_blank' : undefined} rel={href ? 'noopener noreferrer' : undefined}>
-              <span class="ico"><img src={`/icons/${icon}.svg`} alt="" width="26" height="26" /></span>
-              <span class="tx"><small>{label}</small><strong>{main}</strong><em>{sub}</em></span>
-            </Tag>
-          </li>
-        );
-      })}
-    </ul>
-  </section>
-
-  <section class="section bg-black">
-    <header class="head">
-      <div>
-        <p class="eyebrow">Visítanos</p>
-        <h2 class="display h-lg" data-split>Así llegas a Advanced Cars 33</h2>
-      </div>
-      <a class="btn btn-outline" href={maps} target="_blank" rel="noopener noreferrer">Cómo llegar <i class="arr" aria-hidden="true"></i></a>
-    </header>
-    <div class="map">
-      <iframe title="Mapa de Advanced Cars 33 en Caracas" src={embed} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-    </div>
-    <p class="muted addr">{site.addressLong}</p>
-  </section>
-
-  <section class="section bg-cream">
-    <header class="head2">
-      <p class="eyebrow">Habla con quien sabe</p>
-      <h2 class="display h-lg" data-split>Escríbele a tu asesor</h2>
-    </header>
-    <ul class="advisors">
-      {advisors.map(([ini, n, r, d]) => (
-        <li>
-          <div class="ph"><b>{ini}</b><small>FOTO POR CONFIRMAR</small></div>
-          <div class="in">
-            <h3>{n}</h3><strong>{r}</strong><p>{d}</p>
-            <a class="btn btn-primary" href={waLink(`Hola ${n}, quiero cotizar mi proyecto.`)} target="_blank" rel="noopener noreferrer">Escribir a {n} <i class="arr" aria-hidden="true"></i></a>
+  <section class="split">
+    <div class="left">
+      <p class="crumbs"><a href="/">Inicio</a><span>/</span><b>Contacto</b></p>
+      <h1 class="display" data-split data-split-now>Hablemos de tu vehículo</h1>
+      <p class="sub reveal">Envíanos fotos por WhatsApp y te orientamos con el trabajo, el tiempo y la cotización.</p>
+      <a class="btn btn-white wa reveal" href={wa} target="_blank" rel="noopener noreferrer">Abrir WhatsApp <i class="arr" aria-hidden="true"></i></a>
+      <dl class="lines">
+        {lines.map(([k, v, href]) => (
+          <div class="reveal">
+            <dt>{k}</dt>
+            <dd>{href ? <a href={href} target="_blank" rel="noopener noreferrer">{v}</a> : v}</dd>
           </div>
-        </li>
-      ))}
-    </ul>
+        ))}
+      </dl>
+    </div>
+    <div class="right reveal"><ContactForm client:load wa={wa} services={services} /></div>
+  </section>
+
+  <section class="where">
+    <div class="map">
+      <iframe title="Mapa de Advanced Cars en Boleita, Caracas" src={embed} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+    <div class="hours reveal">
+      <p class="eyebrow">Horarios</p>
+      <h2 class="display">Te esperamos en el taller</h2>
+      <table>
+        <tbody>
+          {site.hours.map(([d, h]) => (<tr><th>{d}</th><td>{h}</td></tr>))}
+        </tbody>
+      </table>
+      <a class="btn btn-primary" href={maps} target="_blank" rel="noopener noreferrer">Cómo llegar <i class="arr" aria-hidden="true"></i></a>
+    </div>
   </section>
 </Base>
 
 <style>
+  .split { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100svh - var(--header-h) - 40px); }
+  .left { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; padding: clamp(40px, 6vw, 88px) var(--pad); background: var(--red); color: var(--white); }
+  .left .crumbs, .left .crumbs b, .left .crumbs a:hover { color: rgba(255, 255, 255, 0.85); }
+  .left .crumbs b { font-weight: 700; color: var(--white); }
+  h1 { font-size: clamp(52px, 7.4vw, 108px); line-height: 0.9; }
+  .sub { max-width: 440px; font-size: 20px; line-height: 1.5; }
+  .lines { width: 100%; margin: 12px 0 0; border-top: 2px solid rgba(10, 10, 11, 0.9); }
+  .lines div { display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-bottom: 1px solid rgba(10, 10, 11, 0.35); }
+  .lines dt { font-family: var(--font-title); font-weight: 700; font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--black); }
+  .lines dd { margin: 0; text-align: right; font-weight: 600; }
+  .lines a { text-decoration: underline; text-underline-offset: 4px; }
+  .right { display: flex; flex-direction: column; justify-content: center; padding: clamp(40px, 6vw, 88px) var(--pad); background: var(--black); }
+  @media (max-width: 980px) { .split { grid-template-columns: 1fr; min-height: 0; } }
 
-
-
-  .form-wrap { display: grid; grid-template-columns: 1fr minmax(0, 480px); gap: 48px; padding: clamp(40px, 6vw, 72px) var(--pad); align-items: start; }
-  .info { display: flex; flex-direction: column; gap: 16px; }
-  .card { display: flex; align-items: center; gap: 20px; padding: 22px 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); transition: border-color 0.2s, transform 0.2s var(--ease); }
-  a.card:hover { border-color: var(--yellow); transform: translateX(4px); }
-  .ico { display: grid; place-items: center; padding: 14px; background: var(--yellow); border-radius: var(--radius); flex: none; }
-  .tx { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-  small { font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--yellow); }
-  strong { font-family: var(--font-title); font-weight: 700; font-size: 28px; line-height: 1.1; overflow-wrap: anywhere; }
-  em { font-style: normal; font-size: 14px; color: var(--gray); }
-  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 32px; }
-  .head > div { display: flex; flex-direction: column; gap: 12px; }
-  .map { height: clamp(320px, 45vw, 420px); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
-  .map iframe { width: 100%; height: 100%; border: 0; filter: grayscale(0.4) contrast(1.05); }
-  .addr { margin-top: 16px; font-size: 16px; }
-  .head2 { display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
-  .advisors { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-  .advisors li { display: flex; background: var(--black); color: var(--white); border-radius: var(--radius); overflow: hidden; }
-  .ph { width: 220px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--surface); }
-  .ph b { font-family: var(--font-title); font-weight: 800; font-size: 110px; line-height: 1; color: var(--yellow); }
-  .ph small { color: var(--gray); font-size: 11px; letter-spacing: 0.14em; text-align: center; }
-  .in { display: flex; flex-direction: column; gap: 8px; padding: 28px; align-items: flex-start; }
-  .in h3 { font-family: var(--font-title); font-weight: 800; font-size: 40px; line-height: 1; text-transform: uppercase; }
-  .in strong { font-family: var(--font-text); font-weight: 600; font-size: 17px; color: var(--yellow); }
-  .in p { color: var(--gray); margin-bottom: 8px; }
-  @media (max-width: 1000px) { .form-wrap { grid-template-columns: 1fr; } .advisors { grid-template-columns: 1fr; } }
-  @media (max-width: 520px) {
-    strong { font-size: 24px; }
-    .advisors li { flex-direction: column; }
-    .ph { width: 100%; height: 180px; }
-  }
+  .where { display: grid; grid-template-columns: 1.3fr 1fr; background: var(--ink); }
+  .map { position: relative; min-height: 460px; }
+  .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(1) invert(0.92) contrast(0.9); }
+  .hours { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: clamp(40px, 5vw, 72px) var(--pad); justify-content: center; }
+  .hours h2 { font-size: clamp(36px, 4.4vw, 56px); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 16px 0; border-bottom: 1px solid var(--line); text-align: left; }
+  th { font-family: var(--font-title); font-weight: 800; font-style: italic; font-size: 22px; text-transform: uppercase; }
+  td { text-align: right; color: var(--gray); font-weight: 600; }
+  @media (max-width: 900px) { .where { grid-template-columns: 1fr; } .map { min-height: 320px; } }
 </style>

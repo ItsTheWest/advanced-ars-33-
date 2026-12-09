@@ -12,21 +12,21 @@ interface Props {
 }
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/img/hero/hero-14507267.jpg', Astro.site);
+const ogImage = new URL('/img/hero.png', Astro.site);
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'AutomotiveBusiness',
-  name: `${site.name} · ${site.legal}`,
-  telephone: '+58 000 0000000',
+  name: site.name,
   url: Astro.site?.toString(),
   image: ogImage.toString(),
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Dirección por confirmar',
+    streetAddress: 'Av. Las Palmas, Boleita',
     addressLocality: 'Caracas',
     addressCountry: 'VE',
   },
   sameAs: [site.instagramUrl],
+  taxID: site.rif,
 };
 
 // Transición de página: sale hacia arriba y la nueva entra desde abajo.

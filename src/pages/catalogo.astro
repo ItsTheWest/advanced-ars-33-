@@ -1,46 +1,42 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
 import Catalog from '../components/Catalog.svelte';
 import { products, categories } from '../data/products';
-import { site, waLink } from '../data/site';
+import { waLink } from '../data/site';
+const wa = waLink();
 ---
 
 <Base
-  title="Catálogo | Advanced Cars 33"
-  description="Catálogo de accesorios, suspensión, audio, cauchos y rines, Ceramic Coating y protección de pintura. Cotiza por WhatsApp."
+  title="Catálogo | Advanced Cars"
+  description="Catálogo de servicios de Advanced Cars: PPF, pintura, latonería y mecánica ligera en Boleita, Caracas. Cotiza por WhatsApp."
 >
-  <PageHero
-    image="/img/hero/hero-18687948.jpg"
-    position="60% 50%"
-    crumb="Catálogo"
-    kicker="Elige, filtra y cotiza por WhatsApp"
-    title="Catálogo"
-    sub="Accesorios, suspensión, audio, cauchos y rines, Ceramic Coating y protección de pintura. Cada producto abre un mensaje listo para tu asesor."
-  >
-    <div class="mayor">
-      <h2 class="display">Detal y mayor</h2>
-      <p>¿Eres taller o revendedor? Pide la lista de precios al mayor.</p>
-      <a class="btn btn-dark" href={waLink('Hola Advanced Cars 33, quiero la lista de precios al mayor.')} target="_blank" rel="noopener noreferrer">Pedir lista <i class="arr" aria-hidden="true"></i></a>
+  <section class="top">
+    <p class="crumbs"><a href="/">Inicio</a><span>/</span><b>Catálogo</b></p>
+    <div class="row">
+      <h1 class="display" data-split data-split-now>Catálogo</h1>
+      <div class="side reveal">
+        <span class="count">{String(products.length).padStart(2, '0')}</span>
+        <p>Servicios y películas disponibles. Elige uno y cotiza directo por WhatsApp.</p>
+      </div>
     </div>
-  </PageHero>
+  </section>
 
-  <Catalog client:load products={products} categories={categories} whatsapp={site.whatsappNumber} />
+  <Catalog client:load products={products} categories={categories} wa={wa} />
 
-  <section class="cta">
-    <div>
-      <h2 class="display" data-split>¿No encuentras lo que buscas?</h2>
-      <p class="reveal">Escríbenos y te ayudamos con tu proyecto.</p>
-    </div>
-    <a class="btn btn-dark reveal" href={waLink()} target="_blank" rel="noopener noreferrer">Escribir por WhatsApp <i class="arr" aria-hidden="true"></i></a>
+  <section class="end">
+    <h2 class="display" data-split>¿No ves lo que buscas?</h2>
+    <a class="btn btn-dark reveal" href={wa} target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
   </section>
 </Base>
 
 <style>
-  .mayor { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; padding: 28px 32px; background: var(--yellow); color: var(--black); border-radius: var(--radius); }
-  .mayor h2 { font-size: 34px; line-height: 1; }
-  .mayor p { font-size: 17px; line-height: 1.45; }
-  .cta { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; padding: clamp(40px, 5vw, 64px) var(--pad); background: var(--yellow); color: var(--black); }
-  .cta h2 { font-size: clamp(36px, 5vw, 56px); line-height: 1; margin-bottom: 6px; }
-  .cta p { font-size: 20px; }
+  .top { padding: 56px var(--pad) 48px; display: flex; flex-direction: column; gap: 28px; }
+  .row { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+  h1 { font-size: clamp(72px, 17vw, 240px); line-height: 0.85; color: transparent; -webkit-text-stroke: 2px var(--white); }
+  .side { display: flex; align-items: flex-end; gap: 20px; max-width: 360px; }
+  .count { font-family: var(--font-title); font-weight: 900; font-style: italic; font-size: 96px; line-height: 0.8; color: var(--red); }
+  .side p { color: var(--gray); }
+  .end { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; padding: clamp(48px, 6vw, 80px) var(--pad); background: var(--red); }
+  .end h2 { font-size: clamp(36px, 5vw, 64px); color: var(--black); }
+  @media (max-width: 640px) { h1 { -webkit-text-stroke-width: 1.5px; } }
 </style>

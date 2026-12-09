@@ -1,26 +1,24 @@
-// Fuente única del catálogo. Hoy es una lista local; luego se reemplaza por una
-// consulta a la base de datos manteniendo este mismo tipo `Product`.
+// Catálogo de servicios y películas. Las fotos vienen del diseño de Figma;
+// reemplazar/añadir más cuando el taller entregue su material.
 export interface Product {
   id: string;
   name: string;
   category: string;
   description: string;
-  image: string | null; // null = placeholder con logo
+  details: string[];
+  image: string;
   imageAlt: string;
 }
 
-export const categories = ['Accesorios', 'Suspensión', 'Audio', 'Cauchos y rines', 'Protección'];
+export const categories = ['Latonería', 'Pintura', 'PPF', 'Mecánica ligera'];
 
 export const products: Product[] = [
-  { id: 'kit-suspension', name: 'Kit de suspensión', category: 'Suspensión', description: 'Amortiguadores y resortes para mejorar control y confort. Consulta compatibilidad.', image: '/img/catalogo/suspension-ome.jpg', imageAlt: 'Amortiguadores con resortes' },
-  { id: 'amortiguadores', name: 'Amortiguadores', category: 'Suspensión', description: 'Suspensión y dirección de reposición para tu vehículo.', image: '/img/catalogo/amortiguadores-moog.jpg', imageAlt: 'Amortiguador instalado' },
-  { id: 'parachoques', name: 'Parachoques y protecciones', category: 'Accesorios', description: 'Protección frontal según modelo y año.', image: '/img/catalogo/parachoques-arb.jpg', imageAlt: 'Parachoques en camioneta' },
-  { id: 'winch', name: 'Winch y recuperación', category: 'Accesorios', description: 'Winches y accesorios de recuperación.', image: '/img/catalogo/winch.jpg', imageAlt: 'Vehículo recuperándose con winch' },
-  { id: 'tapa-bateas', name: 'Tapas de batea', category: 'Accesorios', description: 'Tapas para pickups, a la medida.', image: '/img/catalogo/tapa-coverlock.jpg', imageAlt: 'Pickup con tapa de batea' },
-  { id: 'cauchos', name: 'Cauchos', category: 'Cauchos y rines', description: 'Cauchos para ciudad y todoterreno con montaje y balanceo.', image: '/img/catalogo/cauchos-todoterreno.jpg', imageAlt: 'Pila de cauchos' },
-  { id: 'rines', name: 'Rines deportivos', category: 'Cauchos y rines', description: 'Rines de aleación en varias medidas y acabados.', image: '/img/catalogo/rines-offroad.jpg', imageAlt: 'Rin de aleación' },
-  { id: 'subwoofer', name: 'Subwoofer y amplificador', category: 'Audio', description: 'Car audio con instalación a medida.', image: '/img/catalogo/subwoofer-amplificador.jpg', imageAlt: 'Caja con subwoofer y amplificador' },
-  { id: 'parlantes', name: 'Parlantes componentes', category: 'Audio', description: 'Sonido claro para tu vehículo.', image: '/img/catalogo/parlantes.jpg', imageAlt: 'Parlantes componentes' },
-  { id: 'ceramic-coating', name: 'Ceramic Coating', category: 'Protección', description: 'Protección cerámica: más brillo y limpieza fácil.', image: '/img/catalogo/ceramic-coating.jpg', imageAlt: 'Aplicación de ceramic coating' },
-  { id: 'ppf', name: 'Película de protección (PPF)', category: 'Protección', description: 'Blindaje de pintura contra piedras y rayones.', image: null, imageAlt: 'Foto por confirmar' },
+  { id: 'ppf-completo', name: 'PPF carrocería completa', category: 'PPF', description: 'Película de protección en todo el vehículo contra rayones, piedras y desgaste.', details: ['Instalación por especialistas', 'Acabado limpio y brillante'], image: '/img/ppf-capot.png', imageAlt: 'Técnico instalando película PPF en el capó' },
+  { id: 'ppf-frontal', name: 'PPF frontal', category: 'PPF', description: 'Capó, parachoques y espejos: la zona que más impactos recibe.', details: ['Capó · parachoques · espejos', 'Consulta opciones disponibles'], image: '/img/ppf.png', imageAlt: 'Manos desprendiendo película PPF' },
+  { id: 'ppf-detalles', name: 'PPF por zonas', category: 'PPF', description: 'Protege solo lo que necesitas: umbrales, manijas, spoilers o piezas específicas.', details: ['A la medida del vehículo', 'Cotización por zona'], image: '/img/ppf.png', imageAlt: 'Película PPF transparente' },
+  { id: 'pintura-completa', name: 'Pintura completa', category: 'Pintura', description: 'Igualación de color, cabina de pintura y acabado de brillo espejo.', details: ['Acabado de cabina', 'Igualación de color'], image: '/img/cabina.png', imageAlt: 'Carrocería roja dentro de la cabina de pintura' },
+  { id: 'pintura-parcial', name: 'Pintura por piezas', category: 'Pintura', description: 'Repintado de puertas, capó, guardafangos o parachoques con color igualado.', details: ['Retoques y piezas sueltas', 'Brillo espejo'], image: '/img/about.png', imageAlt: 'Pistola de pintura aplicando color' },
+  { id: 'latoneria-estructural', name: 'Latonería estructural', category: 'Latonería', description: 'Reparación de golpes, abolladuras y alineación de carrocería.', details: ['Diagnóstico de daños', 'Forma original de fábrica'], image: '/img/cabina.png', imageAlt: 'Carrocería en proceso de reparación' },
+  { id: 'latoneria-estetica', name: 'Latonería estética', category: 'Latonería', description: 'Corrección de abolladuras y detalles previos a la pintura.', details: ['Preparación de superficie', 'Listo para pintar'], image: '/img/about.png', imageAlt: 'Preparación de superficie para pintura' },
+  { id: 'mecanica-ligera', name: 'Mecánica ligera', category: 'Mecánica ligera', description: 'Mantenimiento y ajustes rápidos para dejar tu vehículo listo para la vía.', details: ['Mantenimiento básico', 'Ajustes y revisión'], image: '/img/hero.png', imageAlt: 'Vehículo en el taller' },
 ];

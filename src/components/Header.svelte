@@ -56,7 +56,7 @@
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', syncActive);
     document.fonts?.ready.then(syncActive);
-    const mq = matchMedia('(min-width: 1001px)');
+    const mq = matchMedia('(min-width: 1181px)');
     const mqFn = () => mq.matches && (open = false);
     mq.addEventListener('change', mqFn);
 
@@ -73,11 +73,11 @@
 <svelte:window onkeydown={(e) => e.key === 'Escape' && close()} />
 
 <header class="nav" class:hidden class:solid class:open>
-  <a class="brand" href="/" aria-label="Advanced Cars 33 - inicio" onclick={() => (open = false)}>
-    <img src="/img/logo.svg" alt="" width="60" height="60" />
+  <a class="brand" href="/" aria-label="Advanced Cars - inicio" onclick={() => (open = false)}>
+    <img src="/img/logo.png" alt="" width="72" height="72" />
     <span>
-      <strong>ADVANCED CARS 33</strong>
-      <small>AUTO STUDIO</small>
+      <strong>ADVANCED CARS</strong>
+      <small>LATONERÍA · PINTURA · PPF</small>
     </span>
   </a>
 
@@ -96,7 +96,7 @@
   </nav>
 
   <a class="btn btn-primary cta" href={wa} target="_blank" rel="noopener noreferrer">
-    Cotizar por WhatsApp <i class="arr" aria-hidden="true"></i>
+    Cotizar por WhatsApp
   </a>
 
   <button
@@ -132,13 +132,13 @@
     </nav>
     <div class="foot" style="--i:{links.length}">
       <a class="btn btn-primary btn-block" href={wa} target="_blank" rel="noopener noreferrer" data-no-magnet>
-        Cotizar por WhatsApp <i class="arr" aria-hidden="true"></i>
+        Cotizar por WhatsApp
       </a>
       <div class="info">
-        <a href="tel:+580000000000">0000-0000000</a>
-        <a href="https://www.instagram.com/advancedcars33/" target="_blank" rel="noopener noreferrer">@advancedcars33</a>
+        <a href="https://www.instagram.com/advanced.cars/" target="_blank" rel="noopener noreferrer">@advanced.cars</a>
+        <span>RIF J-29368921-0</span>
       </div>
-      <p>Caracas, Venezuela · Dirección por confirmar</p>
+      <p>Av. Las Palmas, Boleita · Caracas</p>
     </div>
   </div>
 </div>
@@ -154,52 +154,52 @@
     gap: 24px;
     height: var(--header-h);
     padding-inline: var(--pad);
-    background: linear-gradient(180deg, rgba(10, 10, 10, 0.85), rgba(10, 10, 10, 0.35));
-    border-bottom: 1px solid transparent;
-    transition: transform 0.5s var(--ease), background 0.3s, border-color 0.3s, height 0.3s;
+    background: var(--black);
+    border-bottom: 1px solid var(--line);
+    transition: transform 0.5s var(--ease), background 0.3s;
     animation: down 0.9s var(--ease) both;
   }
-  .nav.solid { background: rgba(10, 10, 10, 0.96); border-color: var(--line); }
   .nav.hidden { transform: translateY(-100%); }
   @keyframes down { from { transform: translateY(-100%); } }
   .brand { display: flex; align-items: center; gap: 14px; }
-  .brand img { width: 60px; height: 60px; object-fit: contain; transition: transform 0.6s var(--ease); }
-  .brand:hover img { transform: rotate(-8deg) scale(1.06); }
-  .brand span { display: flex; flex-direction: column; line-height: 1.05; }
-  .brand strong { font-family: var(--font-title); font-weight: 800; font-size: 28px; letter-spacing: 0.04em; }
-  .brand small { font-weight: 600; font-size: 12px; letter-spacing: 0.24em; color: var(--yellow); }
+  .brand img { width: 64px; height: 64px; object-fit: contain; border-radius: 6px; background: #fff; transition: transform 0.6s var(--ease); }
+  .brand:hover img { transform: rotate(-6deg) scale(1.06); }
+  .brand span { display: flex; flex-direction: column; line-height: 1.1; }
+  .brand strong { font-family: var(--font-title); font-weight: 900; font-style: italic; font-size: 26px; letter-spacing: 0.02em; }
+  .brand small { font-weight: 600; font-size: 11px; letter-spacing: 0.15em; color: var(--gray); }
 
-  .links { position: relative; display: flex; gap: 6px; }
-  .pill { position: absolute; left: 0; top: 50%; height: 42px; margin-top: -21px; border-radius: 100px; background: rgba(255, 90, 31, 0.14); border: 1px solid rgba(255, 90, 31, 0.5); opacity: 0; transition: transform 0.5s var(--ease), width 0.5s var(--ease), opacity 0.3s; pointer-events: none; }
+  .links { position: relative; display: flex; gap: 4px; }
+  .pill { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--red); opacity: 0; transition: transform 0.5s var(--ease), width 0.5s var(--ease), opacity 0.3s; pointer-events: none; }
   .pill.on { opacity: 1; }
-  .links a { position: relative; z-index: 1; padding: 8px 22px; font-family: var(--font-title); font-weight: 600; font-size: 20px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .links a { position: relative; z-index: 1; padding: 12px 16px; font-weight: 600; font-size: 16px; }
   .roll { display: block; height: 1.25em; overflow: hidden; line-height: 1.25; }
   .rl { display: flex; flex-direction: column; transition: transform 0.45s var(--ease); }
   .rl > span { display: block; height: 1.25em; }
-  .rl > .b { color: var(--yellow); }
+  .rl > .b { color: var(--red); }
   .links a:hover .rl, .links a:focus-visible .rl { transform: translateY(-50%); }
-  .links a[aria-current='page'] { color: var(--yellow); }
+  .links a[aria-current='page'] { color: var(--red); font-weight: 700; }
+  .cta { padding: 14px 28px; min-height: 0; font-size: 19px; }
   .burger { display: none; }
 
-  @media (max-width: 1000px) {
-    .brand img { width: 46px; height: 46px; }
+  @media (max-width: 1180px) {
+    .brand img { width: 52px; height: 52px; }
     .brand strong { font-size: 22px; }
     .brand small { font-size: 10px; }
     .links, .cta { display: none; }
-    .burger { display: grid; place-items: center; width: 50px; height: 50px; background: var(--yellow); border: 0; border-radius: 50%; cursor: pointer; transition: transform 0.3s var(--ease); }
+    .burger { display: grid; place-items: center; width: 50px; height: 50px; background: var(--red); border: 0; cursor: pointer; transition: transform 0.3s var(--ease); }
     .burger:active { transform: scale(0.92); }
-    .bars, .bars::before { display: block; width: 22px; height: 2.5px; background: var(--black); border-radius: 2px; transition: transform 0.4s var(--ease); }
+    .bars, .bars::before { display: block; width: 22px; height: 2.5px; background: var(--white); transition: transform 0.4s var(--ease); }
     .bars { position: relative; transform: translateY(-4px); }
     .bars::before { content: ''; position: absolute; top: 8px; left: 0; width: 22px; }
     .bars.x { transform: rotate(45deg); }
     .bars.x::before { transform: translateY(-8px) rotate(-90deg); }
   }
 
-  /* ---- panel móvil ---- */
+  /* ---- panel móvil: dos capas (rojo y negro) que bajan en cortina ---- */
   .menu { position: fixed; inset: 0; z-index: 90; visibility: hidden; transition: visibility 0s 0.9s; }
   .menu.open { visibility: visible; transition: none; }
   .layer { position: absolute; inset: 0; clip-path: inset(0 0 100% 0); transition: clip-path 0.7s var(--ease); }
-  .l1 { background: var(--yellow); }
+  .l1 { background: var(--red); }
   .l2 { background: var(--ink); transition-delay: 0.08s; }
   .open .layer { clip-path: inset(0); }
   .open .l1 { transition-delay: 0s; }
@@ -207,20 +207,20 @@
   .menu:not(.open) .l1 { transition-delay: 0.1s; }
   .menu:not(.open) .l2 { transition-delay: 0s; }
   .panel { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: calc(var(--header-h) + 40px + 28px) var(--pad) 28px; overflow: hidden auto; overscroll-behavior: contain; }
-  .ghost { position: absolute; right: 0; bottom: 22%; font-family: var(--font-title); font-weight: 800; font-size: 46vw; line-height: 0.8; color: transparent; -webkit-text-stroke: 1.5px rgba(255, 90, 31, 0.16); pointer-events: none; user-select: none; }
-  .cap { font-weight: 700; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--yellow); opacity: 0; transition: opacity 0.4s; }
+  .ghost { position: absolute; right: 0; bottom: 18%; font-family: var(--font-title); font-weight: 900; font-style: italic; font-size: 60vw; line-height: 0.8; color: transparent; -webkit-text-stroke: 1.5px rgba(227, 27, 36, 0.25); pointer-events: none; user-select: none; }
+  .cap { font-weight: 700; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--red); opacity: 0; transition: opacity 0.4s; }
   .open .cap { opacity: 1; transition-delay: 0.35s; }
   .panel nav { display: flex; flex-direction: column; margin-block: auto; position: relative; }
-  .panel nav a { display: flex; align-items: baseline; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-  .panel nav em { font-style: normal; font-weight: 600; font-size: 14px; letter-spacing: 0.1em; color: var(--yellow); }
+  .panel nav a { display: flex; align-items: baseline; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .panel nav em { font-style: normal; font-weight: 600; font-size: 14px; letter-spacing: 0.1em; color: var(--red); }
   .mask { display: block; overflow: hidden; }
-  .t { display: block; font-family: var(--font-title); font-weight: 800; font-size: clamp(54px, 17vw, 96px); line-height: 1; text-transform: uppercase; transform: translateY(110%); transition: transform 0.5s var(--ease), color 0.2s; }
+  .t { display: block; font-family: var(--font-title); font-weight: 900; font-style: italic; font-size: clamp(44px, 13vw, 80px); line-height: 1.02; text-transform: uppercase; transform: translateY(110%); transition: transform 0.5s var(--ease), color 0.2s; }
   .open .t { transform: none; transition-duration: 0.9s; transition-delay: calc(0.3s + var(--i) * 0.08s); }
-  .panel nav a[aria-current='page'] .t { color: var(--yellow); }
-  .panel nav a:active .t { color: var(--yellow); }
+  .panel nav a[aria-current='page'] .t { color: var(--red); }
+  .panel nav a:active .t { color: var(--red); }
   .foot { position: relative; display: flex; flex-direction: column; gap: 16px; opacity: 0; transform: translateY(24px); transition: opacity 0.3s, transform 0.3s; }
   .open .foot { opacity: 1; transform: none; transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); transition-delay: calc(0.35s + var(--i) * 0.08s); }
-  .info { display: flex; justify-content: space-between; gap: 16px; font-family: var(--font-title); font-weight: 700; font-size: 22px; }
+  .info { display: flex; justify-content: space-between; gap: 16px; font-family: var(--font-title); font-weight: 700; font-size: 20px; }
   .foot p { color: var(--gray); font-size: 14px; }
-  @media (min-width: 1001px) { .menu { display: none; } }
+  @media (min-width: 1181px) { .menu { display: none; } }
 </style>

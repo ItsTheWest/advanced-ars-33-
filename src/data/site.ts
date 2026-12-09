@@ -1,24 +1,30 @@
-// Datos de contacto: reemplazar los valores marcados "por confirmar" con los reales.
+// Datos reales tomados del diseño de Figma "Advanced Cars - Landing".
 export const site = {
-  name: 'Advanced Cars 33',
-  legal: 'Auto Studio',
-  phone: '0000-0000000', // por confirmar
-  phoneHref: 'tel:+580000000000',
-  whatsapp: '0000-0000000', // por confirmar
-  whatsappNumber: '580000000000',
-  instagram: '@advancedcars33', // por confirmar
-  instagramUrl: 'https://www.instagram.com/advancedcars33/',
-  addressShort: 'Caracas, Venezuela · Dirección por confirmar',
-  addressLong: 'Caracas, Venezuela. Dirección por confirmar.',
-  mapsQuery: 'Caracas, Venezuela',
+  name: 'Advanced Cars',
+  tagline: 'Latonería · Pintura · PPF',
+  rif: 'J-29368921-0',
+  whatsappUrl: 'https://walink.co/6dc6ee',
+  instagram: '@advanced.cars',
+  instagramUrl: 'https://www.instagram.com/advanced.cars/',
+  addressShort: 'Av. Las Palmas, Boleita · Caracas',
+  addressLong: 'Av. Las Palmas, Boleita, Caracas, Venezuela',
+  mapsQuery: 'Av. Las Palmas, Boleita, Caracas, Venezuela',
+  hours: [
+    ['Lunes a viernes', '8:00 – 17:00'],
+    ['Sábado', '8:00 – 12:00'],
+  ],
 };
 
-export function waLink(text = 'Hola Advanced Cars 33, quiero cotizar un proyecto.') {
-  return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(text)}`;
+// El enlace de WhatsApp es un enlace corto (walink) sin texto prellenado.
+export function waLink(_text?: string) {
+  return site.whatsappUrl;
 }
 
 export const nav = [
   { href: '/', label: 'Inicio' },
+  { href: '/#servicios', label: 'Servicios' },
   { href: '/catalogo', label: 'Catálogo' },
+  { href: '/#proceso', label: 'Proceso' },
+  { href: '/#preguntas', label: 'Preguntas' },
   { href: '/contacto', label: 'Contacto' },
 ];
